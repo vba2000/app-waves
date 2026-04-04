@@ -93,4 +93,4 @@ Then on GitHub:
 ## Legal / license
 
 - **Upstream** [app-waves](https://github.com/LedgerHQ/app-waves) is **MIT** (see upstream `LICENSE`).
-- Ensure **this** repository’s `LICENSE` and headers are compatible with how you merge (most Ledger app repos use Apache-2.0 or MIT). If you combine both histories, resolve `LICENSE` in the merge commit; if you **replace** the tree, the license file in LedgerWaves should be the one you intend to ship.
+- Ensure **this** repository’s license file (here: [LICENSE.md](../LICENSE.md)) and headers are compatible with how you merge. If you combine both histories, resolve the license file in the merge commit; if you **replace** the tree, the license in LedgerWaves is the one you intend to ship.
