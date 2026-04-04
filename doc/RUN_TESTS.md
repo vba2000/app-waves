@@ -55,6 +55,8 @@ This guide matches the [Ledger Device App — Getting started](https://developer
 
 4. Use the **same** Ragger device name as your build. This repo’s docs and CI use **`nanosp`** for Nano S+; for other targets, see [tests/standalone/usage.md](../tests/standalone/usage.md).
 
+**Python venv and `make`:** If you `source` a venv before `make`, the SDK may run `python -m ledgerblue.loadApp` when generating `bin/app.apdu` using that venv’s Python (often without `ledgerblue`) and fail. Prefer keeping the image default `python` on `PATH` for builds, and invoke the venv only for pytest (e.g. `/path/to/venv/bin/python -m pytest …`), or install `ledgerblue` into the same venv.
+
 ---
 
 ## 3. Unit tests

@@ -16,7 +16,7 @@ Use this checklist when opening a **release** or **app update request** to Ledge
 
 ## Pull request to LedgerHQ/app-waves
 
-If the canonical upstream for the Waves app is **[LedgerHQ/app-waves](https://github.com/LedgerHQ/app-waves)** (`develop`): **fork → replace tree → PR** — [FORK_AND_PR.md](FORK_AND_PR.md). PR text template: [UPSTREAM_PR_APP_WAVES.md](UPSTREAM_PR_APP_WAVES.md) (e.g. vs [#17](https://github.com/LedgerHQ/app-waves/pull/17)).
+If the canonical upstream for the Waves app is **[LedgerHQ/app-waves](https://github.com/LedgerHQ/app-waves)** (`develop`): **fork → replace tree → PR** — [FORK_AND_PR.md](FORK_AND_PR.md). PR title/body (English): [UPSTREAM_PR_APP_WAVES.md](UPSTREAM_PR_APP_WAVES.md), body file [UPSTREAM_PR_BODY.md](UPSTREAM_PR_BODY.md) (e.g. vs [#17](https://github.com/LedgerHQ/app-waves/pull/17)).
 
 ## What to send Ledger
 

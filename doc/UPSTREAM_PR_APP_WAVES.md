@@ -1,72 +1,54 @@
 # Upstream PR: LedgerHQ/app-waves
 
-This document helps you open a **pull request** against **[LedgerHQ/app-waves](https://github.com/LedgerHQ/app-waves)** (Waves device app in Ledger’s org).
+English-only pack for a **pull request** against **[LedgerHQ/app-waves](https://github.com/LedgerHQ/app-waves)** (branch **[`develop`](https://github.com/LedgerHQ/app-waves/tree/develop)**).
+
+## Background (for reviewers)
+
+The Waves Ledger app has a long history of community forks. **This submission is a deliberate rewrite:** the on-device application was **simplified** and rebuilt to match **current Ledger device-app guidelines** and the **modern SDK** (NBGL, standard app patterns, Ragger tests). It is **not** an incremental edit of legacy files from older forks; it **replaces** that implementation with a maintainable baseline.
 
 ## Relation to PR #17
 
-- **[PR #17 — “Version 2.0.1”](https://github.com/LedgerHQ/app-waves/pull/17)** targets the **legacy** codebase (`vba2000`, older protocol / devices). It is **not** the same tree as this repository (modern SDK, spec 2.4, firmware 2.1.0).
-- Do **not** try to “update” PR #17 by pushing this repo into that branch unless Ledger explicitly asks. The normal path is a **new PR** into `develop` (or the branch Ledger specifies today) with a clear **supersedes / replaces** note.
+- **[PR #17 — “Version 2.0.1”](https://github.com/LedgerHQ/app-waves/pull/17)** targets the **legacy** codebase (older protocol and stack). This repository uses **APDU spec 2.4**, **firmware 2.1.0**, and a different architecture.
+- Do **not** merge this work into PR #17 unless Ledger explicitly requests it. The normal path is a **new PR** into `develop` with a clear **supersedes / replaces** note.
 
-## What you do locally (once `git` is initialized and remote is set)
+## What you do locally (Git)
 
-1. Create a **fork** of `LedgerHQ/app-waves` under your org (or use an existing fork).
-2. Add remotes, push **this** project’s `master` (or release branch) to a branch on the fork, e.g. `modern-sdk-2.1.0`.
-3. Open **New pull request**: base = `LedgerHQ/app-waves` → `develop` (confirm default branch on the upstream repo), compare = your fork’s branch.
-4. Paste the **title** and **description** below (adjust links and issue numbers after you have a public URL).
+1. **Fork** `LedgerHQ/app-waves` under your GitHub account (or use an existing fork).
+2. Follow **[FORK_AND_PR.md](FORK_AND_PR.md)** — clone the fork, branch from `develop`, **replace the tree** with this repo (`rsync` excluding `.git`), commit, push.
+3. Open a PR: **base** = `LedgerHQ/app-waves` → **`develop`**, **compare** = your branch.
 
-## Suggested PR title (English)
+Step-by-step replace workflow: [FORK_AND_PR.md](FORK_AND_PR.md).
+
+## PR title (copy-paste)
 
 ```
 WAVES Ledger app: Modern SDK, APDU spec 2.4, firmware 2.1.0
 ```
 
-## Suggested PR description (copy-paste)
+## PR description (copy-paste)
 
-```markdown
-### Summary
+Edit if needed, then use **[UPSTREAM_PR_BODY.md](UPSTREAM_PR_BODY.md)** as the GitHub PR body (copy from the file, or `gh pr create ... --body-file doc/UPSTREAM_PR_BODY.md`).
 
-This PR proposes the **modern WAVES Ledger application** (ledger-secure-sdk, NBGL), replacing the legacy app line described in older community PRs.
+To create the PR from the CLI (after `gh auth login` and `git push` to your fork):
 
-- **Firmware version:** 2.1.0 (`Makefile` / `GET_VERSION`)
-- **APDU protocol:** specification **revision 2.4** — see `APP_SPECIFICATION.md` (`SIGN_TX_STREAM`, `GET_PUBLIC_KEY` with chain id, `GET_APP_CONFIGURATION`, …)
-- **Devices:** Nano X, Nano S+, Stax, Flex, Apex P (`ledger_app.toml`)
-- **Signing:** streaming **SecureHash** = `Keccak256(Blake2b256(tx bytes))`, Ed25519 (SLIP-0010), blind-sign review on device
-
-### Relation to previous work
-
-- Legacy app and older PRs (e.g. community **2.0.1** line) used a **different** APDU layout and stack. This PR is a **full replacement** of the on-device implementation, not a small bump on the old tree.
-- If Ledger prefers to **close** outdated open PRs in favor of this work, please link them here (e.g. #17).
-
-### Documentation
-
-- Protocol: `APP_SPECIFICATION.md`
-- Tests: `doc/RUN_TESTS.md`, Ragger under `tests/standalone/`
-- Security / audit handoff: `doc/EXTERNAL_AUDIT.md`, `doc/SECURITY_REVIEW_NOTES.md`, `doc/AUDIT_MODULE_MAP.md`
-- Ledger checklist: `doc/LEDGER_SUBMISSION.md`, `doc/LEDGER_GUIDELINES_COMPLIANCE.md`
-
-### Testing
-
-- CI (fork): `guidelines_enforcer`, `build_and_functional_tests`, `unit_tests`, etc.
-- Local / Docker: `ledger-app-dev-tools`, `make`, `pytest tests/standalone/ --device <nanosp|…>` per `doc/RUN_TESTS.md`
-
-### Checklist
-
-- [ ] Icons and metadata meet [Ledger design requirements](https://developers.ledger.com/docs/embedded-app/design-requirements/)
-- [ ] `CHANGELOG.md` updated for this release
-- [ ] Green CI on the submitted commit
+```bash
+gh pr create \
+  --repo LedgerHQ/app-waves \
+  --base develop \
+  --head YOUR_GITHUB_LOGIN:YOUR_BRANCH \
+  --title "WAVES Ledger app: Modern SDK, APDU spec 2.4, firmware 2.1.0" \
+  --body-file doc/UPSTREAM_PR_BODY.md
 ```
+
+Replace `YOUR_GITHUB_LOGIN:YOUR_BRANCH` with your fork and branch (e.g. `vba2000:modern-sdk-2.1.0`). If the PR is opened from the fork’s UI, paste **`doc/UPSTREAM_PR_BODY.md`** into the description field.
 
 ## After opening the PR
 
-- Watch for **Ledger reviewer** comments (often `@tdejoigny-ledger` or current maintainers on that repo).
-- Be ready to attach **release tag** (e.g. `v2.1.0`) and binaries if their process requires it.
+- Watch for **Ledger reviewer** feedback.
+- Keep **CI green** on the PR branch (`build_and_functional_tests`, `unit_tests`, `guidelines_enforcer`, etc.).
 
-## Repository URL placeholder
+## Repository URL
 
-Replace with your public fork URL once pushed:
+After you push, your fork will look like:
 
-`https://github.com/<your-org>/app-waves` or `https://github.com/<your-org>/LedgerWaves`
-
-## Fork and replace-tree workflow (step-by-step)
-
-See [FORK_AND_PR.md](FORK_AND_PR.md): fork `LedgerHQ/app-waves`, branch from `develop`, replace files with this repo, push, open PR to `develop`.
+`https://github.com/<your-org>/app-waves`
